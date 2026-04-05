@@ -10,8 +10,9 @@ class ProdutosController extends Controller
     function listar(){
         $produtos = Produto::all();
 
-        return view('produtos_listar', 
-            ['produtos' => $produtos]);
+        return view('produtos_listar', [
+            'produtos' => $produtos
+        ]);
     }
 
     function novo(){
@@ -20,10 +21,13 @@ class ProdutosController extends Controller
 
     function salvar(Request $req, $id=null){
         if ($id) {
+            // 🔄 EDITAR
             $p = Produto::findOrFail($id);
         } else {
+            // ➕ NOVO
             $p = new Produto();
         }
+
         $p->nome = $req->nome;
         $p->valor = $req->valor;
         $p->estoque = $req->estoque;
@@ -36,5 +40,12 @@ class ProdutosController extends Controller
         $p = Produto::findOrFail($id);
 
         return view('produtos_edit', ['p' => $p]);
+    }
+
+        function delete($id){
+        $p = Produto::findOrFail($id);
+        $p->delete();
+
+        return redirect('/produtos');
     }
 }

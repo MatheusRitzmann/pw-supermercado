@@ -3,7 +3,9 @@
 @section('titulo', 'Lista de Produtos')
 
 @section('conteudo')
+
 <h1>Produtos</h1>
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -15,6 +17,7 @@
             <th>Operações</th>
         </tr>
     </thead>
+
     <tbody>
         @foreach ($produtos as $p)
         <tr> 
@@ -24,9 +27,25 @@
             <td>{{ $p->valor }}</td>
             <td>{{ $p->created_at }}</td>
             <td>
+                
                 <a href="{{ route('prod.edit', ['id' => $p->id]) }}" 
-                    class="btn btn-warning">
-                    Alterar</a>
+                   class="btn btn-warning">
+                   Alterar
+                </a>
+
+                      <form action="{{ route('prod.delete', $p->id) }}" 
+                      method="POST" 
+                      style="display:inline;">
+                    
+                    @csrf
+                    @method('DELETE')
+
+                    <button class="btn btn-danger" 
+                            onclick="return confirm('Tem certeza que deseja excluir?')">
+                        Excluir
+                    </button>
+                </form>
+
             </td>
         </tr>
         @endforeach
@@ -34,8 +53,9 @@
 </table>
 
 <div>
-    <a class="btn btn-success" 
-        href="{{ route('prod.novo') }}">
-        Novo produto</a>
+    <a class="btn btn-success" href="{{ route('prod.novo') }}">
+        Novo produto
+    </a>
 </div>
+
 @endsection
