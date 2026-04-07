@@ -18,6 +18,14 @@
     <input type="number" class="form-control" id="valor" placeholder="Valor" step="0.01" name="valor">
     <label for="valor">Valor</label>
     </div>
+    <select class="form-select mb-3" name="categoria_id">
+            @foreach($categorias as $c)
+                <option value="{{ $c->id }}" 
+                    
+                    {{ $c->nome }}
+                </option>
+            @endforeach
+        </select>
     <input type="submit" value="Salvar" 
         class="btn btn-success" />
 </form>

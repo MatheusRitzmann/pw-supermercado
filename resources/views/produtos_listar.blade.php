@@ -6,6 +6,12 @@
 
 <h1>Produtos</h1>
 
+@if(session()->has('mensagem'))
+<div class="alert alert-info">
+    {{ session('mensagem') }}
+</div>
+@endif
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -13,6 +19,7 @@
             <th>Nome</th>
             <th>Estoque</th>
             <th>Valor</th>
+            <th>Categoria</th>
             <th>Data criação</th>
             <th>Operações</th>
         </tr>
@@ -25,6 +32,7 @@
             <td>{{ $p->nome }}</td>
             <td>{{ $p->estoque }}</td>
             <td>{{ $p->valor }}</td>
+            <td>{{ $p->categoria->nome ?? "" }}</td>
             <td>{{ $p->created_at }}</td>
             <td>
                 
@@ -33,7 +41,7 @@
                    Alterar
                 </a>
 
-                      <form action="{{ route('prod.delete', $p->id) }}" 
+                <form action="{{ route('prod.delete', ['id' => $p->id]) }}" 
                       method="POST" 
                       style="display:inline;">
                     
